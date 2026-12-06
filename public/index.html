@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Beatles • Dengarkan Bersama (Web)</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Ambient dynamic background tinted by active album artwork -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar glass-panel">
+      <div class="brand">
+        <img src="/favicon.png" alt="Beatles" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Beatles</span>
+          <span class="brand-subtitle">Dengarkan Bersama • Web</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="connection-pill" class="status-pill status-disconnected">
+          <span class="status-dot"></span>
+          <span id="connection-label">Belum terhubung</span>
+        </div>
+
+        <button
+          id="btn-header-sync"
+          type="button"
+          class="btn-icon-text hidden"
+          title="Sinkronkan ulang posisi lagu dengan host"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          <span>Sinkronkan</span>
+        </button>
+
+        <button
+          id="btn-leave-room"
+          type="button"
+          class="btn-danger-soft hidden"
+        >
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW (Join Room Only - No Room Creation) -->
+    <main id="lobby-view" class="lobby-view">
+      <section class="lobby-card glass-panel">
+        <div class="lobby-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </svg>
+          <span>Mode Pendengar Web</span>
+        </div>
+
+        <h1 class="lobby-title">Dengar Bersama Tanpa Instal Aplikasi</h1>
+        <p class="lobby-desc">
+          Masukkan <strong>kode ruangan</strong> dari host dan <strong>nama pengguna</strong> Anda untuk ikut mendengarkan musik secara real-time serta mengirim request lagu ke host.
+        </p>
+
+        <form id="join-form" class="join-form" novalidate>
+          <div class="field-group">
+            <label for="input-username" class="field-label">Nama Pengguna</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <input
+                id="input-username"
+                name="username"
+                type="text"
+                maxlength="32"
+                autocomplete="nickname"
+                placeholder="Contoh: Raka"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="input-room-code" class="field-label">Kode Ruangan</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <input
+                id="input-room-code"
+                name="roomCode"
+                type="text"
+                maxlength="8"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="Masukkan 8 huruf/angka kode"
+                class="input-code"
+                required
+              />
+              <button
+                id="btn-clear-code"
+                type="button"
+                class="input-clear hidden"
+                aria-label="Hapus kode"
+              >
+                &times;
+              </button>
+            </div>
+            <span class="field-hint">
+              Ruangan dibuat oleh host di aplikasi Beatles. Pengguna web hanya dapat bergabung menggunakan kode.
+            </span>
+          </div>
+
+          <!-- Waiting approval banner -->
+          <div id="waiting-banner" class="alert-box alert-info hidden" role="status">
+            <span class="spinner"></span>
+            <div>
+              <strong>Menunggu persetujuan host...</strong>
+              <p>Permintaan bergabung Anda telah dikirim ke host ruangan.</p>
+            </div>
+          </div>
+
+          <!-- Join error banner -->
+          <div id="join-error-banner" class="alert-box alert-error hidden" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="join-error-text"></span>
+          </div>
+
+          <button id="btn-join-room" type="submit" class="btn-primary btn-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <polyline points="10 17 15 12 10 7" />
+              <line x1="15" y1="12" x2="3" y2="12" />
+            </svg>
+            <span>Gabung Ruangan</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ROOM VIEW (Active Session) -->
+    <main id="room-view" class="room-view hidden">
+      <!-- Left Column: Now Playing + Room Info -->
+      <section class="player-column">
+        <div class="room-header-card glass-panel">
+          <div class="room-meta">
+            <div>
+              <span class="meta-label">Kode Ruangan</span>
+              <div class="room-code-display">
+                <span id="active-room-code">--------</span>
+                <span class="role-badge">Tamu Web</span>
+              </div>
+            </div>
+            <div class="room-host-info">
+              <span class="meta-label">Host</span>
+              <span id="active-host-name" class="host-name">-</span>
+            </div>
+          </div>
+
+          <!-- Buffering wait banner -->
+          <div id="buffering-banner" class="buffering-banner hidden">
+            <span class="spinner spinner-sm"></span>
+            <span id="buffering-text">Menunggu semua pendengar siap...</span>
+          </div>
+
+          <!-- Browser autoplay blocked banner -->
+          <button id="btn-unlock-audio" type="button" class="autoplay-banner hidden">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <div>
+              <strong>Ketuk untuk Memutar Audio</strong>
+              <span>Browser menahan suara otomatis. Ketuk untuk menyinkronkan audio sekarang.</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Now Playing Card -->
+        <div class="now-playing-card glass-panel">
+          <div class="artwork-stage">
+            <div id="artwork-wrapper" class="artwork-wrapper">
+              <img id="track-artwork" src="/favicon.png" alt="Sampul Lagu" class="track-artwork" />
+              <div id="artwork-placeholder" class="artwork-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <div id="playing-eq" class="playing-eq hidden" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-details">
+            <div class="playback-pill-row">
+              <span id="playback-status-pill" class="playback-pill">Menunggu lagu dari host</span>
+              <span id="suggested-by-pill" class="suggested-pill hidden"></span>
+            </div>
+            <h2 id="track-title" class="track-title">Belum ada lagu diputar</h2>
+            <p id="track-artist" class="track-artist">Host belum memulai pemutaran musik</p>
+            <p id="track-album" class="track-album hidden"></p>
+            <p id="audio-error-text" class="audio-error-text hidden"></p>
+          </div>
+
+          <!-- Progress Bar (Read-only synced with Host) -->
+          <div class="progress-section">
+            <div class="progress-track" aria-label="Progres pemutaran">
+              <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-times">
+              <span id="time-current">0:00</span>
+              <span class="host-lock-hint">Dikendalikan Host</span>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+
+          <!-- Local Audio Controls -->
+          <div class="local-controls">
+            <div class="volume-control">
+              <button
+                id="btn-mute"
+                type="button"
+                class="btn-circle-sm"
+                title="Bisukan / Nyalakan suara"
+                aria-label="Bisukan suara"
+              >
+                <svg id="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <svg id="icon-vol-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              </button>
+              <input
+                id="volume-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="85"
+                aria-label="Volume lokal"
+              />
+              <span id="volume-percent" class="volume-percent">85%</span>
+            </div>
+
+            <div class="control-toggles">
+              <label class="toggle-chip" title="Sesuaikan volume otomatis dengan volume perangkat host">
+                <input id="toggle-follow-host-vol" type="checkbox" />
+                <span>Ikuti Volume Host</span>
+              </label>
+              <button id="btn-resync-card" type="button" class="btn-soft-sm">
+                Sinkronkan ke Host
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Request Lagu / Antrean / Pendengar -->
+      <section class="side-column glass-panel">
+        <nav class="panel-tabs" role="tablist">
+          <button
+            type="button"
+            class="tab-btn active"
+            data-tab="request"
+            role="tab"
+            aria-selected="true"
+          >
+            Request Lagu
+            <span id="badge-requests" class="tab-badge hidden">0</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="queue"
+            role="tab"
+            aria-selected="false"
+          >
+            Antrean
+            <span id="badge-queue" class="tab-badge">0</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="users"
+            role="tab"
+            aria-selected="false"
+          >
+            Pendengar
+            <span id="badge-users" class="tab-badge">0</span>
+          </button>
+        </nav>
+
+        <!-- TAB 1: REQUEST LAGU -->
+        <div id="tab-request" class="tab-content active" role="tabpanel">
+          <form id="search-form" class="search-bar-wrap">
+            <div class="input-wrap search-input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                id="input-song-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Cari judul lagu atau nama artis..."
+              />
+            </div>
+            <button type="submit" id="btn-search" class="btn-primary btn-search">
+              Cari
+            </button>
+          </form>
+
+          <div class="search-filter-row">
+            <div class="filter-pills">
+              <button type="button" class="filter-pill active" data-filter="songs">Lagu</button>
+              <button type="button" class="filter-pill" data-filter="videos">Video</button>
+            </div>
+            <span class="search-tip">Lagu yang disetujui host masuk ke antrean berikutnya</span>
+          </div>
+
+          <div id="search-suggestions" class="suggestions-list hidden"></div>
+
+          <div id="search-results-container" class="scroll-list">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <p>Cari lagu favoritmu dan kirim request langsung ke host ruangan.</p>
+            </div>
+          </div>
+
+          <!-- Sent requests status history -->
+          <div id="my-requests-section" class="my-requests-section hidden">
+            <h3 class="section-subtitle">Status Request Anda</h3>
+            <div id="my-requests-list" class="my-requests-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ANTREAN -->
+        <div id="tab-queue" class="tab-content hidden" role="tabpanel">
+          <div id="queue-list" class="scroll-list">
+            <div class="empty-state">
+              <p>Antrean lagu ruangan masih kosong.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PENDENGAR -->
+        <div id="tab-users" class="tab-content hidden" role="tabpanel">
+          <div id="users-list" class="scroll-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hidden Audio Engine -->
+  <audio id="audio-player" playsinline></audio>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
